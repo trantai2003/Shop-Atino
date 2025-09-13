@@ -1,0 +1,280 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Quicksand", sans-serif;
+}
+
+a,
+i,
+li {
+  text-decoration: none;
+  list-style: none;
+  color: inherit;
+}
+
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a {
+  color: #252a2b;
+  line-height: 1.1;
+}
+
+body {
+  line-height: 1.4;
+  font-size: 14px;
+  color: #252a2b;
+}
+
+/* Phần header trên cùng */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f1f1f1;
+  padding: 10px 30px;
+  font-size: 14px;
+}
+
+.header-top-left {
+  display: flex;
+  padding: 0px 75px;
+  gap: 5px;
+}
+
+.header-info-right {
+  display: flex;
+  padding: 0px 70px;
+  gap: 30px;
+}
+
+.account-header {
+  display: flex;
+  gap: 5px;
+}
+
+.shopping-header {
+  display: flex;
+  gap: 5px;
+}
+
+/* Phần header dưới */
+
+.header-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
+}
+
+.header-logo img {
+  width: auto;
+  height: 50px;
+  padding: 0 80px;
+}
+
+.header-menu {
+  display: flex;
+}
+
+.header-menu ul {
+  display: flex;
+  gap: 20px;
+  padding: 0;
+}
+
+.header-menu a {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.header-righ {
+  padding: 20px;
+}
+
+.header-search {
+  position: relative;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  /* bất kỳ nội dung nào bị tràn ra ngoài đường viền đều sẽ bị ẩn đi. */
+  overflow: hidden;
+}
+
+.header-search .search {
+  /* Đây là một công thức tính toán. 
+  Nó đặt chiều rộng của ô nhập liệu bằng 100% chiều rộng của khối cha (.header-search) 
+  trừ đi 40px. Khoảng 40px này là không gian dành cho biểu tượng kính lúp, 
+  đảm bảo nó không bị che khuất. */
+  width: calc(100% - 40px);
+  border: none;
+  outline: none;
+  padding: 8px 15px;
+  background: transparent;
+}
+
+.header-search .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.banner-top {
+  width: 100%;
+}
+
+.banner {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-all {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Căn giữa các khối con theo chiều ngang */
+  width: 100%;
+  /* Thêm chiều rộng tối đa và căn giữa */
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 15px;
+}
+
+.container-product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.container-shirt,
+.container-trousers,
+.container-accessory {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 30px;
+  margin: 20px;
+}
+
+.container-title h3 {
+  font-size: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.container-option ul {
+  display: flex;
+  gap: 20px;
+  padding: 0;
+}
+
+.container-option a {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 14px;
+  color: #252a2b;
+  position: relative;
+  padding-bottom: 5px;
+  transition: all 0.3s ease;
+}
+
+.container-option a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #252a2b;
+  transition: width 0.3s ease;
+}
+
+.container-option a:hover::after {
+  width: 100%;
+}
+
+/* Các sản phẩm (áo trên, áo dưới, quần trên, quần dưới) */
+.product-shirt-top,
+.product-shirt-bottom,
+.product-trousers-top,
+.product-trousers-bottom,
+.product-accessory-top,
+.product-accessory-bottom {
+  display: flex;
+  justify-content: center; /* Đảm bảo các sản phẩm được căn giữa */
+  flex-wrap: wrap;
+  gap: 25px;
+  width: 100%;
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+
+.product-shirt-item,
+.product-trousers-item,
+.product-accessory-item {
+  width: calc(
+    25% - 20px
+  ); /* Tính toán chiều rộng để có 4 sản phẩm trên 1 hàng */
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.product-shirt-item img,
+.product-trousers-item img,
+.product-accessory-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.banner-footer {
+  display: flex;
+  justify-content: center; /* Căn giữa ảnh trong container */
+  margin-top: 50px;
+  margin-bottom: 30px;
+  width: 100%;
+  /* Không cần thêm chiều cao cố định cho container */
+}
+
+/* Đảm bảo ảnh bên trong chiếm toàn bộ chiều rộng của container */
+.banner-footer img {
+  width: 100%; /* Đảm bảo ảnh chiếm hết chiều rộng của .banner-footer */
+  height: auto; /* Giữ nguyên tỷ lệ khung hình */
+  display: block; /* Loại bỏ khoảng trắng không mong muốn */
+}
+
+/* Chân trang */
+
+/* Footer */
+/* Footer */
+.footer {
+    width: 100%;
+    padding: 50px 0;
+    background-color: #f1f1f1;
+}
+
+.hotline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 30px; /* Thêm khoảng cách giữa các cột */
+}
+
